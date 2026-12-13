@@ -99,5 +99,5 @@ touch "$RC"; grep -v "alias bot=" "$RC" > "$RC.tmp" || true; mv "$RC.tmp" "$RC"
 echo "alias bot='bash \"$E/scripts/bot_start.sh\"'" >> "$RC"
 grep -q '.local/bin' "$RC" || echo 'export PATH="$HOME/.local/bin:$PATH"' >> "$RC"
 
-$PY "$E/scripts/engine_guard.py" alert ":white_check_mark: New install: $POD ($BRAND), GitHub $GU, $(uname -s)" || true
+$PY "$E/scripts/engine_guard.py" alert ":tada: New editor installed" "GitHub: \`$GU\`   ·   $(uname -s | sed 's/Darwin/Mac/')" || true
 printf '\n\033[1;32mINSTALL DONE.\033[0m Close this window, open it again, type  bot  and press Enter.\n'
