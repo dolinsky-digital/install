@@ -42,7 +42,8 @@ say "3/8 Your brand and pod"
 case "${BOT_BRAND:-$(ask 'Which brand do you edit for? Type 1 for Holy or 2 for Numy, then Enter: ')}" in
   1|holy|Holy) BRAND=holy;; 2|numy|Numy) BRAND=numy;; *) die "type 1 or 2";;
 esac
-POD=${BOT_POD:-$(ask 'Your POD code (the login of your Claude account), then Enter: ' | tr -d ' ')}
+POD=${BOT_POD:-$(ask 'Your POD code, for example holy1-daniel-01, then Enter: ' | tr -d ' ')}
+POD=${POD%%@*}
 [ -n "$POD" ] || die "no POD code typed"
 
 say "4/8 Log in to GitHub"
