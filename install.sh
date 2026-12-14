@@ -78,7 +78,14 @@ mkdir -p "$E/ads"; touch "$BP/My_Lessons.md"
 
 say "6/8 Video tools (5-20 minutes, about 1 GB)"
 cd "$E"
-[ -d .venv ] || $PY -m venv .venv
+if [ "$OS" = Darwin ]; then
+  [ -d .venv ] || $PY -m venv .venv
+else
+  # The packages are pinned for Python 3.9 (the Mac's). Ubuntu ships a newer Python, so give the bot its own 3.9.
+  command -v uv >/dev/null || curl -LsSf https://astral.sh/uv/install.sh | env UV_NO_MODIFY_PATH=1 sh >/dev/null 2>&1 || die "could not install the Python tool (uv)"
+  if [ -x .venv/bin/python ] && ! .venv/bin/python -c 'import sys; sys.exit(sys.version_info[:2] != (3, 9))'; then rm -rf .venv; fi
+  [ -d .venv ] || uv venv -q --seed --python 3.9 .venv || die "could not set up Python 3.9"
+fi
 .venv/bin/pip install --upgrade pip -q
 .venv/bin/pip install -r requirements.txt -q
 ln -sf "$(.venv/bin/python -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')" .venv/bin/ffmpeg
