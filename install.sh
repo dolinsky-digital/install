@@ -48,7 +48,7 @@ POD=${POD%%@*}
 
 say "4/8 Log in to GitHub"
 if ! gh auth status >/dev/null 2>&1; then
-  echo "Your browser opens. Log in with YOUR GitHub account, type the code shown here, click Authorize."
+  echo "Press Enter at every question (Enter = yes). A one-time code XXXX-XXXX appears and your browser opens: log in with YOUR GitHub account, type that code, click Authorize."
   gh auth login --web --git-protocol https --hostname github.com </dev/tty
 fi
 gh auth setup-git
